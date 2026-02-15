@@ -1,11 +1,12 @@
 #include <cassert>
 #include <cmath>
-#include <nNewton/nMath.hpp>
+#include "nMath.hpp"
 
-namespace nNewton {
+
+namespace nMath {
 // VECTOR 2
 
-float nVector2::Length() const { return sqrt(x * x + y * y); }
+float nVector2::Length() const { return sqrtf(x * x + y * y); }
 
 nVector2 Normalized(const nVector2 &a) {
   float len = a.Length();
@@ -16,7 +17,7 @@ nVector2 Normalized(const nVector2 &a) {
 
 //==========  VECTOR 3
 
-float nVector3::Length() const { return sqrt(x * x + y * y + z * z); }
+float nVector3::Length() const { return sqrtf(x * x + y * y + z * z); }
 
 nVector3 Normalized(const nVector3 &a) {
   float len = a.Length();
@@ -27,7 +28,7 @@ nVector3 Normalized(const nVector3 &a) {
 
 //======================VECTOR 4=======================//
 
-float nVector4::Length() const { return sqrt(x * x + y * y + z * z + w * w); }
+float nVector4::Length() const { return sqrtf(x * x + y * y + z * z + w * w); }
 
 nVector4 Normalized(const nVector4 &a) {
   float len = a.Length();
@@ -128,8 +129,8 @@ nMatrix4 Inverse(const nMatrix4 &otr) { // todo .......
 
 nMatrix4 Rotate(float rad, const nVector3 &axis) {
 
-  float c = cos(rad);
-  float s = sin(rad);
+  float c = cosf(rad);
+  float s = sinf(rad);
 
   float len = axis.Length();
   float X = axis.x / len;
@@ -236,7 +237,7 @@ nQuaternion operator*(float scalar_, const nQuaternion &Quat_) {
 }
 
 float nQuaternion::Length() const {
-  return sqrt(w * w + x * x + y * y + z * z);
+  return sqrtf(w * w + x * x + y * y + z * z);
 }
 
 nQuaternion QNormalize(const nQuaternion &Quat_) {
@@ -281,9 +282,9 @@ nQuaternion from_AxisAngle(const nVector3 &Axis_, float AngleRad_) {
     axis = Normalized(Axis_);
 
   auto half_angle = AngleRad_ / 2;
-  auto s = sin(half_angle);
+  auto s = sinf(half_angle);
 
-  return {cos(half_angle), axis.x * s, axis.y * s, axis.z * s};
+  return {cosf(half_angle), axis.x * s, axis.y * s, axis.z * s};
 }
 
 nQuaternion from_AngularVelocity(const nVector3 &omega_, float dt_) {
@@ -296,9 +297,9 @@ nQuaternion from_AngularVelocity(const nVector3 &omega_, float dt_) {
   auto omega = omega_ / len;
   auto angle = len * dt_;
   auto half_angle_ = angle / 2;
-  auto s = sin(half_angle_);
+  auto s = sinf(half_angle_);
 
-  return {cos(half_angle_), omega.x * s, omega.y * s, omega.z * s};
+  return {cosf(half_angle_), omega.x * s, omega.y * s, omega.z * s};
 }
 
 nMatrix4 to_nMatrix4(const nQuaternion &Quat_) {
@@ -376,15 +377,15 @@ nQuaternion QSlerp(const nQuaternion &Quat1_, const nQuaternion &Quat2_,
     dot = -dot;
   }
 
-  auto angle = acos(Clamp(dot, -1.0f, 1.0f));
+  auto angle = acosf(Clamp(dot, -1.0f, 1.0f));
 
   if (dot > 1.0f - EPSILON) {
     return QNormalize((1.0f - t_) * Q1 + t_ * Q2);
   }
 
-  float s = sin(angle);
+  float s = sinf(angle);
 
-  return (sin((1 - t_) * angle) / s) * Quat1_ + (sin((t_)*angle) / s) * Quat2_;
+  return (sinf((1 - t_) * angle) / s) * Quat1_ + (sinf((t_)*angle) / s) * Quat2_;
 }
 
 nQuaternion QNlerp(const nQuaternion &Quat1_, const nQuaternion &Quat2_,
@@ -398,4 +399,4 @@ nQuaternion QNlerp(const nQuaternion &Quat1_, const nQuaternion &Quat2_,
 
   return QNormalize((1.0f - t_) * Q1 + t_ * Q2);
 }
-} // namespace nNewton
+} // namespace nMath
