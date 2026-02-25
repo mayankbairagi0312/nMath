@@ -1,7 +1,7 @@
+#include "nMath.hpp"
+#include <algorithm>
 #include <cassert>
 #include <cmath>
-#include "nMath.hpp"
-
 
 namespace nMath {
 // VECTOR 2
@@ -24,6 +24,14 @@ nVector3 Normalized(const nVector3 &a) {
   if (len == 0.0f)
     return nVector3(0.0f);
   return a / len;
+}
+
+nVector3 Min(const nVector3 &a, const nVector3 &b) {
+  return nVector3(std::min(a.x, b.x), std::min(a.y, b.y), std::min(a.z, b.z));
+}
+
+nVector3 Max(const nVector3 &a, const nVector3 &b) {
+  return nVector3(std::max(a.x, b.x), std::max(a.y, b.y), std::max(a.z, b.z));
 }
 
 //======================VECTOR 4=======================//
@@ -55,9 +63,13 @@ nMatrix4 nMatrix4::operator-(const nMatrix4 &otr) const {
 }
 nMatrix4 nMatrix4::operator*(const nMatrix4 &otr) const {
   nMatrix4 res;
-  for (int i = 0; i < 16; ++i) {
-    res.A[i] = this->A[i] * otr.A[i];
-  }
+  for (int col = 0; col < 4; col++)
+    for (int row = 0; row < 4; row++) {
+      res.A[col * 4 + row] = A[0 * 4 + row] * otr.A[col * 4 + 0] +
+                             A[1 * 4 + row] * otr.A[col * 4 + 1] +
+                             A[2 * 4 + row] * otr.A[col * 4 + 2] +
+                             A[3 * 4 + row] * otr.A[col * 4 + 3];
+    }
   return res;
 }
 
@@ -385,7 +397,8 @@ nQuaternion QSlerp(const nQuaternion &Quat1_, const nQuaternion &Quat2_,
 
   float s = sinf(angle);
 
-  return (sinf((1 - t_) * angle) / s) * Quat1_ + (sinf((t_)*angle) / s) * Quat2_;
+  return (sinf((1 - t_) * angle) / s) * Quat1_ +
+         (sinf((t_)*angle) / s) * Quat2_;
 }
 
 nQuaternion QNlerp(const nQuaternion &Quat1_, const nQuaternion &Quat2_,

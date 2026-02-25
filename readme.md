@@ -1,9 +1,7 @@
 # nMath
-____
 A lightweight, header-based C++ math library .
 
 ## Features
-____
 - **Vector Types**: `nVector2`, `nVector3`, `nVector4`
 - **Matrix**: `nMatrix4` (4x4 transformation matrices)
 - **Quaternion**: `nQuaternion` (rotation representation)
@@ -11,7 +9,6 @@ ____
 
 
 ## Files
-___
 ```
 nMath/
 ├── src/
@@ -22,12 +19,10 @@ nMath/
 ```
 
 ## Requirements
-___
 - **C++20** or later
 - Compiler: GCC 10+, Clang 12+, MSVC 2022+
 
 ## Quick Start
-____
 ### Basic Usage
 
 ```cpp
@@ -75,7 +70,6 @@ target_compile_features(example PRIVATE cxx_std_20)
 ```
 
 ## Overview
-___
 ### nVector2 / nVector3 / nVector4
 
 ```cpp
@@ -136,7 +130,6 @@ q = to_nMatrix4(q)                          // Convert to matrix
 
 
 ## Building the Library
-___
 ### As a static library:
 
 ```bash
@@ -147,10 +140,8 @@ g++ -std=c++20 your_code.cpp -L. -lnMath -o your_program
 
 
 ## Contributing
-___
 [nNewton](https://github.com/mayankbairagi0312/nNewton)
 
 
 ## Contact
-____
-[https://github.com/mayankbairagi0312]
+[mayankbairagi0312](https://github.com/mayankbairagi0312)
